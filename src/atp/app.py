@@ -19,7 +19,7 @@ from html import escape
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from lackmus.api.app import app as lackmus_app
 from petrinets.api.app import app as petrinets_app
@@ -107,6 +107,12 @@ def llms(request: Request) -> PlainTextResponse:
         f"- [Financial Compass]({site}/finans/ui/): ratio analysis, DuPont, charts\n"
         f"- [Hotel Pricing Simulator]({site}/petrinets/ui/): Petri-net booking simulation\n"
     )
+
+
+@app.get("/ui/", include_in_schema=False)
+def old_ui() -> RedirectResponse:
+    """The tools used to run one per port with their UI at /ui/: send those bookmarks to the hub."""
+    return RedirectResponse("/")
 
 
 @app.get("/health", include_in_schema=False)
