@@ -10,5 +10,8 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      # Petri-net rationales default to Gemini; use GLM until a Gemini key is set in the dashboard.
+      - key: SYNTHESIS_PROVIDER
+        value: glm
       - key: PYTHON_VERSION
         value: 3.12.6
