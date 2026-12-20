@@ -25,7 +25,7 @@ FIELD_DESCRIPTIONS: dict[str, str] = {
     "brutKar": "Gross profit",
     "faaliyetKari": "Operating profit / EBIT",
     "netKar": "Net profit / net income",
-    "alacaklar": "Trade accounts receivable",
+    "alacaklar": "Trade accounts receivable (also: receivables, debtors, 'Forderungen aus Lieferungen und Leistungen', 'Debitoren', 'créances clients', 'ticari alacaklar')",
     "faizGiderleri": "Interest expense",
     "eps": "Earnings per share (EPS), if disclosed",
     "hisseFiyati": "Current share price, if disclosed",
@@ -48,6 +48,9 @@ Rules:
 - Every value must be a plain number (no currency symbols, no thousands separators, no quotes) \
 in whatever the document's base currency unit is (do not divide by 1000 even if the document is \
 itself already in thousands - use the numbers as printed).
+- Go through the list field by field and check each one against the document before answering: \
+line items such as receivables, inventory and cash are easy to overlook, but they are often present \
+under a local-language name.
 - If a field is not present in the document, OMIT that key entirely - do not guess, do not \
 output 0 for a missing field.
 - toplamBorclar (total liabilities) should be short-term + long-term liabilities combined if the \
