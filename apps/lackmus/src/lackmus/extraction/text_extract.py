@@ -39,6 +39,7 @@ def extract_from_text(document_text: str) -> dict[str, float]:
         model=settings.glm_model,
         response_model=ExtractedFinancials,
         max_retries=2,
+        temperature=0,
         messages=[
             {"role": "system", "content": EXTRACTION_INSTRUCTIONS},
             {"role": "user", "content": f"Document text:\n\n{document_text[:20000]}"},
